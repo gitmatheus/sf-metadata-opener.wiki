@@ -1,61 +1,63 @@
-_This guide explains how to add support for a new Salesforce metadata type to the VS Code extension._
+> This guide explains how to add support for a new Salesforce metadata type to the VS Code extension.
 
 ---
 
-## ✅ 1. Create Metadata Openers
+## 1. Create Metadata Openers
 
-In `src/openers/<newmetadata>/`, create two files:
+📁 Create two files inside `src/openers/<newmetadata>/`:
 
 ### `helpers.ts`
 
-- Define:
+* Define:
 
-  - `registerHandlers()`
-  - `open()`
-  - `resolvePath()`
-
-- Build edit/view mode Lightning URLs.
+  * `registerHandlers()`
+  * `open()`
+  * `resolvePath()`
+* Build Lightning URLs for both edit and view modes.
 
 ### `retriever.ts`
 
-- Use `retrieve<T>()` from `salesforce/data/service.ts`
-- Provide a custom `getCommand()` (SOQL or CLI) and `parseResult()`
+* Use `retrieve<T>()` from `salesforce/data/service.ts`
+* Provide:
+
+  * a custom `getCommand()` using SOQL or CLI
+  * a `parseResult()` method to extract the fields you need
 
 ---
 
-## ✅ 2. Update Metadata Model
+## 2. Update Metadata Model
 
-In `src/salesforce/data/model.ts`:
+📄 Edit `src/salesforce/data/model.ts`:
 
-- Add to `FileType`:
+* **Add to `FileType`:**
 
   ```ts
   <NewMetadataType>: ".<file-extension>-meta.xml",
   ```
 
-- Add to `MetadataLabels`:
+* **Add to `MetadataLabels`:**
 
   ```ts
   [FileType.<NewMetadataType>]: "<Label>",
   ```
 
-- If deployable:
+* **If deployable**, add to `DeployableMetadataKeys`:
 
   ```ts
   <NewMetadataType>: FileType.<NewMetadataType>,
   ```
 
-- Define metadata interface:
+* **Add a typed interface:**
 
   ```ts
   export interface <NewMetadataType> extends MetadataRecord {
-    // Optional fields like Label, Description, etc.
+    // Optional: Label, Description, IsCustom, etc.
   }
   ```
 
 ---
 
-## ✅ 3. Register Metadata in Extension
+## 3. Register the Metadata in the Extension
 
 ### `src/extension.ts`
 
@@ -73,7 +75,7 @@ export * as <newmetadata> from "./<newmetadata>/helpers";
 
 ---
 
-## ✅ 4. Add Path Resolver
+## 4. Add Path Resolver
 
 ### `src/utils/path.ts`
 
@@ -85,11 +87,13 @@ import * as <newmetadata> from "../openers/<newmetadata>/helpers";
 
 ---
 
-## ✅ 5. Update Manifest Files
+## 5. Update Manifest Files
 
-Only modify files in `scripts/manifest/`. Never edit `package.json` directly.
+🛑 Do **not** edit `package.json` directly — only update files inside `scripts/manifest/`.
 
-### `commands.json`
+---
+
+### 📄 `commands.json`
 
 ```json
 {
@@ -110,7 +114,9 @@ Only modify files in `scripts/manifest/`. Never edit `package.json` directly.
 }
 ```
 
-### `menus.json`
+---
+
+### 📄 `menus.json`
 
 **Explorer Context:**
 
@@ -140,7 +146,9 @@ Only modify files in `scripts/manifest/`. Never edit `package.json` directly.
 }
 ```
 
-### `activationEvents.json`
+---
+
+### 📄 `activationEvents.json`
 
 ```json
 "onCommand:extension.open<NewMetadataType>InEditMode",
@@ -149,9 +157,11 @@ Only modify files in `scripts/manifest/`. Never edit `package.json` directly.
 "onCommand:extension.openCurrent<NewMetadataType>InViewMode"
 ```
 
-### `contributes.json`
+---
 
-If deployable, update:
+### 📄 `contributes.json`
+
+If the new metadata type is deployable, update the following fields:
 
 ```json
 "default": ["Flow", "Bot", "<NewMetadataType>"]
@@ -163,4 +173,8 @@ If deployable, update:
 
 ---
 
-> ✅ Do not modify `package.json` manually, only use `package.base.json` and manifest files.
+## ✅ Final Notes
+
+* 🛠 Use PascalCase for `<NewMetadataType>` and kebab/lowercase for `<newmetadata>` folder names.
+* 🔁 Replace `<Label>`, `<file-extension>`, `<View Mode>`, and `<Edit Mode>` with accurate labels (e.g., "Summary", "Setup", "Builder").
+* 📦 Use `package.base.json` and `scripts/manifest/` to manage manifest updates safely.
