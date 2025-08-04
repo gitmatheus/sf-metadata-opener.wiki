@@ -1,6 +1,4 @@
-# 🛠 Guide: Adding New Metadata Type Support to Salesforce Metadata Opener
-
-This guide explains how to add support for a new Salesforce metadata type to the VS Code extension.
+_This guide explains how to add support for a new Salesforce metadata type to the VS Code extension._
 
 ---
 
