@@ -10,7 +10,7 @@ This document helps you set up your local environment to develop, run, test, and
 Install the following first:
 
 * **VS Code** `>= 1.102.0`
-* **Node.js** `>= 18.x` and **npm** `>= 9.x`
+* **Node.js** `>= 20.x` and **npm** `>= 9.x`
 * **Git**
 * **Salesforce CLI (`sf`)** on your `PATH`
 * **VSCE** (`@vscode/vsce`) if you want to package `.vsix` files locally
@@ -25,8 +25,8 @@ Install the following first:
 ```bash
 curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
 # restart your shell, then:
-nvm install 18
-nvm use 18
+nvm install 20
+nvm use 20
 node -v
 npm -v
 ```
